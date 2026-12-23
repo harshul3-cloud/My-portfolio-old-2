@@ -1,0 +1,984 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshul Shah — Interactive Desk & Portfolio</title>
+  <meta name="description" content="Interactive creative portfolio of Harshul Shah — 11th-grade Science student, IIT-JEE Aspirant, and builder of Harsh AI." />
+  <style>
+    :root {
+      --bg-cream: #F7F5F0;
+      --bg-white: #FFFFFF;
+      --ink-dark: #141414;
+      --ink-muted: #5C5B57;
+      --accent-purple: #6D28D9;
+      --accent-amber: #F59E0B;
+      --accent-green: #14532D;
+      --border-soft: rgba(20, 20, 20, 0.09);
+      --shadow-soft: 0 18px 40px rgba(20, 20, 20, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* 1. 0% -> 100% WALKING PRELOADER */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-stage {
+      width: 260px;
+      height: 150px;
+      position: relative;
+      border-bottom: 2px solid #E5E5E0;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    #walker-img {
+      position: absolute;
+      bottom: 2px;
+      left: 0%;
+      width: 96px;
+      height: auto;
+      mix-blend-mode: multiply;
+      animation: walkStep 0.36s infinite alternate ease-in-out;
+      transition: left 0.08s linear;
+    }
+
+    @keyframes walkStep {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .loader-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ink-muted);
+    }
+
+    #loader-percent {
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. TOP EDITORIAL HEADER */
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loc-pill {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* 3. INTERACTIVE DESK HERO STAGE */
+    .desk-wrapper {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 90px;
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .editorial-headline {
+      font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .editorial-headline span {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-purple);
+    }
+
+    .editorial-sub {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Character & Speech Bubble Stage */
+    .character-stage {
+      position: relative;
+      width: 270px;
+      height: 330px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 25;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--ink-dark) transparent transparent;
+    }
+
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .char-img {
+      position: absolute;
+      bottom: 0;
+      width: 245px;
+      height: auto;
+      mix-blend-mode: multiply;
+      transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    #img-sitting {
+      opacity: 1;
+      animation: studyBreathe 3s infinite ease-in-out;
+    }
+
+    @keyframes studyBreathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.01); }
+    }
+
+    #img-peeking {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+
+    /* Active Funny Double-Take State */
+    .character-stage.peeking #img-sitting {
+      opacity: 0;
+      animation: none;
+    }
+
+    .character-stage.peeking #img-peeking {
+      opacity: 1;
+      transform: translateY(-8px) scale(1.06) rotate(-1.5deg);
+    }
+
+    /* 4. ANIMATED BOOK WITH CURSOR-TRACKING EYES */
+    .eye-book {
+      position: absolute;
+      right: -28px;
+      bottom: 18px;
+      width: 74px;
+      height: 58px;
+      background: #1E293B;
+      border-radius: 6px 10px 10px 6px;
+      border-left: 7px solid #0F172A;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 20;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .eye-book:hover {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .eye-book.hop {
+      transform: translateY(-14px) rotate(6deg);
+    }
+
+    .book-eyes-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .book-eye {
+      width: 20px;
+      height: 20px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      border: 2px solid #0F172A;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-pupil {
+      width: 8px;
+      height: 8px;
+      background: #0F172A;
+      border-radius: 50%;
+      transition: transform 0.06s linear;
+    }
+
+    .book-label {
+      font-size: 0.55rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #F8FAFC;
+      opacity: 0.85;
+    }
+
+    /* 5. CLEAN MODE / CHAOS MODE TOGGLE PILL */
+    .desk-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 30;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+    }
+
+    .peek-trigger-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-dark);
+      transition: transform 0.2s ease;
+    }
+
+    .peek-trigger-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* 6. CHAOS MODE DRAGGABLE SCRAPBOOK ITEMS */
+    .chaos-item {
+      position: absolute;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      opacity: 0;
+      transform: scale(0.4) rotate(0deg);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 15;
+    }
+
+    .chaos-item:active {
+      cursor: grabbing;
+      z-index: 50;
+    }
+
+    body.chaos-active .chaos-item {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .note-yellow {
+      background: #FEF08A;
+      color: #713F12;
+      border: 1px solid #FDE047;
+      max-width: 170px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .note-blue {
+      background: #E0F2FE;
+      color: #0C4A6E;
+      border: 1px solid #BAE6FD;
+      max-width: 175px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .note-purple {
+      background: #F3E8FF;
+      color: #581C87;
+      border: 1px solid #E9D5FF;
+      max-width: 165px;
+      text-align: left;
+    }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 10px 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      width: 145px;
+      text-align: center;
+      color: var(--ink-dark);
+    }
+
+    .polaroid-tag {
+      background: #F3F4F6;
+      border-radius: 8px;
+      padding: 14px 8px;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    /* 7. EDITORIAL CASE STUDIES & GREEN JOURNAL SECTION */
+    .section-block {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .big-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 36px;
+    }
+
+    .big-heading span {
+      color: #9CA3AF;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.11);
+    }
+
+    .work-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    .work-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .work-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .work-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+      width: fit-content;
+    }
+
+    .work-cta:hover {
+      background: var(--accent-purple);
+    }
+
+    /* Green Hardcover Journal Card (From Video) */
+    .journal-card {
+      background: #134E2A;
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 24px 50px rgba(19, 78, 42, 0.25);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journal-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .journal-text {
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.65;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .journal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .j-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .journal-photo-box {
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 18px;
+      transform: rotate(3deg);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      color: var(--ink-dark);
+    }
+
+    .journal-photo-box img {
+      width: 100%;
+      max-width: 170px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    /* 8. FLOATING BOTTOM NAVIGATION DOCK */
+    .bottom-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      z-index: 900;
+    }
+
+    .dock-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .dock-link:hover, .dock-link.active {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 100px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 768px) {
+      .journal-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .journal-badges {
+        justify-content: center;
+      }
+      .eye-book {
+        right: -10px;
+        width: 64px;
+        height: 50px;
+      }
+      .chaos-item {
+        font-size: 0.74rem;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 0% -> 100% WALKING PRELOADER -->
+  <div id="preloader">
+    <div class="loader-stage">
+      <img id="walker-img" src="https://i.ibb.co/V0ssbv5v/Screenshot-20261219-181231-Google.jpg" alt="Harshul Walking" />
+    </div>
+    <div class="loader-meta">
+      <span>LOADING DESK</span>
+      <span id="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- 2. TOP HEADER -->
+  <header>
+    <div class="brand-badge">
+      <span class="status-dot"></span>
+      <span>HARSHUL SHAH</span>
+    </div>
+    <div class="header-right">
+      <div class="loc-pill">11th Grade • IIT-JEE & AI</div>
+    </div>
+  </header>
+
+  <!-- 3. INTERACTIVE DESK STAGE -->
+  <section id="home" class="desk-wrapper">
+    <h1 class="editorial-headline">
+      The world is full of <span>unfinished ideas</span> &amp; JEE equations.
+    </h1>
+    <p class="editorial-sub">
+      Tap me while I'm studying, move your cursor to watch the book's eyes follow you, or flip on <strong>Chaos Mode</strong> to drag my desk notes around.
+    </p>
+
+    <!-- Draggable Chaos Mode Items -->
+    <div class="chaos-item note-yellow" data-x="-320" data-y="-120" data-rot="-8">
+      📌 <strong>Fact #1:</strong> Building a personal Python + Android JARVIS assistant!
+    </div>
+    <div class="chaos-item note-blue" data-x="290" data-y="-110" data-rot="7">
+      ⚡ <strong>JEE Mode:</strong> Physics, Chemistry &amp; Maths daily grind.
+    </div>
+    <div class="chaos-item note-purple" data-x="-300" data-y="115" data-rot="6">
+      🤖 <strong>Harsh AI:</strong> Live web assistant built from scratch.
+    </div>
+    <div class="chaos-item polaroid-card" data-x="285" data-y="110" data-rot="-6">
+      <div class="polaroid-tag">🏆</div>
+      <strong>Debate &amp; Maths</strong><br />
+      <span style="font-size:0.72rem; color:#666;">School Certificate Winner</span>
+    </div>
+
+    <!-- Animated Character + Speech Bubble + Eye-Tracking Book -->
+    <div class="character-stage" id="charStage" title="Tap me!">
+      <div class="speech-bubble" id="speechBubble">Wait a sec... who's watching me study?! 👀</div>
+
+      <!-- Pose 1: Sitting & Reading -->
+      <img id="img-sitting" class="char-img" src="https://i.ibb.co/DHsP7wgD/image-83148db3-5.jpg" alt="Harshul Sitting and Reading" />
+
+      <!-- Pose 2: Gojo-Style Lean & Lowering Purple Shades -->
+      <img id="img-peeking" class="char-img" src="https://i.ibb.co/6cdBvK1K/image-f12ba760.jpg" alt="Harshul Peeking Over Glasses" />
+
+      <!-- Animated Book With Eyes Following Cursor -->
+      <div class="eye-book" id="eyeBook" title="Tap the book!">
+        <div class="book-eyes-row">
+          <div class="book-eye"><div class="book-pupil"></div></div>
+          <div class="book-eye"><div class="book-pupil"></div></div>
+        </div>
+        <span class="book-label">HCV VOL.1</span>
+      </div>
+    </div>
+
+    <!-- Clean Mode / Chaos Mode Toggle & Double-Take Trigger -->
+    <div class="desk-controls">
+      <button class="mode-btn active" id="cleanBtn" onclick="setDeskMode(false)">✨ Clean Mode</button>
+      <button class="mode-btn" id="chaosBtn" onclick="setDeskMode(true)">🧩 Chaos Mode</button>
+      <button class="peek-trigger-btn" onclick="triggerDoubleTake()">👀 Peek</button>
+    </div>
+  </section>
+
+  <!-- 4. SELECTED WORKS SECTION -->
+  <section id="work" class="section-block">
+    <div class="eyebrow">Selected Builds</div>
+    <h2 class="big-heading">Think. Code. <span>Launch.</span> Repeat.</h2>
+
+    <div class="bento-grid">
+      <!-- Harsh AI Card -->
+      <div class="work-card" onmouseenter="reactToCard('Ooh, check out Harsh AI—my live web assistant! 🚀')">
+        <div>
+          <div class="work-pill">🟢 LIVE WEB APP • AI</div>
+          <h3 class="work-title">Harsh AI</h3>
+          <p class="work-desc">
+            An interactive web-based AI assistant built for instant answers, problem-solving, and smooth browser productivity.
+          </p>
+        </div>
+        <a href="https://harshul3-cloud.github.io/Harsh-ai/" target="_blank" rel="noopener noreferrer" class="work-cta">
+          Launch Harsh AI &rarr;
+        </a>
+      </div>
+
+      <!-- JARVIS Card -->
+      <div class="work-card" onmouseenter="reactToCard('That is my custom Python + Android JARVIS build! 🤖')">
+        <div>
+          <div class="work-pill">⚡ IN DEVELOPMENT • PYTHON</div>
+          <h3 class="work-title">Personal JARVIS Assistant</h3>
+          <p class="work-desc">
+            A voice-activated AI assistant powered by Python, Gemini API, local JSON memory, and Android automation triggers.
+          </p>
+        </div>
+        <a href="https://github.com/harshul3-cloud" target="_blank" rel="noopener noreferrer" class="work-cta">
+          Explore GitHub &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GREEN JOURNAL ABOUT SECTION -->
+  <section id="about" class="section-block">
+    <div class="journal-card">
+      <div>
+        <div class="eyebrow" style="color: #86EFAC;">My Journal</div>
+        <h2 class="journal-title">Curious mind, late-night coder &amp; JEE aspirant.</h2>
+        <p class="journal-text">
+          I'm Harshul Shah—an 11th-grade science student balancing competitive IIT-JEE preparation with building practical AI tools and creative web experiences.
+        </p>
+        <div class="journal-badges">
+          <span class="j-badge">🏆 Debate Winner</span>
+          <span class="j-badge">📐 Maths Project Winner</span>
+          <span class="j-badge">🔬 Maths Exhibition Honoree</span>
+        </div>
+      </div>
+      <div class="journal-photo-box">
+        <img src="https://i.ibb.co/V0ssbv5v/Screenshot-20261219-181231-Google.jpg" alt="Harshul Walking" />
+        <div style="font-size: 0.78rem; font-weight: 700;">Always moving forward →</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Designed &amp; built by <strong>Harshul Shah</strong> • Interactive Edition
+  </footer>
+
+  <!-- 6. FLOATING BOTTOM PILL DOCK -->
+  <nav class="bottom-dock">
+    <a href="#home" class="dock-link active">Desk</a>
+    <a href="#work" class="dock-link">Works</a>
+    <a href="#about" class="dock-link">Journal</a>
+    <a href="https://github.com/harshul3-cloud" target="_blank" rel="noopener noreferrer" class="dock-link">GitHub ↗</a>
+  </nav>
+
+  <script>
+    /* 1. 0% -> 100% WALKING PRELOADER */
+    const preloader = document.getElementById("preloader");
+    const walkerImg = document.getElementById("walker-img");
+    const loaderPercent = document.getElementById("loader-percent");
+
+    let progress = 0;
+    const loaderTimer = setInterval(() => {
+      progress += 4;
+      if (progress > 100) progress = 100;
+      loaderPercent.textContent = progress + "%";
+      walkerImg.style.left = (progress * 0.62) + "%";
+
+      if (progress === 100) {
+        clearInterval(loaderTimer);
+        setTimeout(() => {
+          preloader.classList.add("hidden");
+          // Automatically trigger the funny double-take 1.4s after entering the desk
+          setTimeout(triggerDoubleTake, 1400);
+        }, 300);
+      }
+    }, 45);
+
+    /* 2. STUDY -> GOJO-STYLE DOUBLE-TAKE -> BACK TO STUDY */
+    const charStage = document.getElementById("charStage");
+    const speechBubble = document.getElementById("speechBubble");
+    const jokes = [
+      "Wait a sec... who's watching me study?! 👀",
+      "Bro, I'm trying to solve Rotational Motion here! 📚",
+      "Alright, alright—flip on Chaos Mode below! 👇",
+      "Checking out my code? Try Harsh AI! 🚀"
+    ];
+    let jokeIdx = 0;
+    let peekTimeout;
+
+    function triggerDoubleTake(customText) {
+      clearTimeout(peekTimeout);
+      speechBubble.textContent = customText || jokes[jokeIdx % jokes.length];
+      if (!customText) jokeIdx++;
+
+      charStage.classList.add("peeking");
+      speechBubble.classList.add("show");
+
+      peekTimeout = setTimeout(() => {
+        charStage.classList.remove("peeking");
+        speechBubble.classList.remove("show");
+      }, 3400);
+    }
+
+    charStage.addEventListener("click", () => triggerDoubleTake());
+
+    function reactToCard(msg) {
+      triggerDoubleTake(msg);
+    }
+
+    /* 3. BOOK WITH CURSOR-TRACKING EYES */
+    const pupils = document.querySelectorAll(".book-pupil");
+    const eyeBook = document.getElementById("eyeBook");
+
+    function moveEyes(clientX, clientY) {
+      pupils.forEach((pupil) => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + rect.height / 2;
+        const angle = Math.atan2(clientY - eyeCenterY, clientX - eyeCenterX);
+        const maxDist = 4.5;
+        const x = Math.cos(angle) * maxDist;
+        const y = Math.sin(angle) * maxDist;
+        pupil.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+
+    window.addEventListener("mousemove", (e) => moveEyes(e.clientX, e.clientY));
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    eyeBook.addEventListener("click", (e) => {
+      e.stopPropagation();
+      eyeBook.classList.add("hop");
+      triggerDoubleTake("Hey! Don't distract my Physics book! 📖👀");
+      setTimeout(() => eyeBook.classList.remove("hop"), 350);
+    });
+
+    /* 4. CLEAN MODE / CHAOS MODE + DRAGGABLE NOTES */
+    const chaosItems = document.querySelectorAll(".chaos-item");
+    const cleanBtn = document.getElementById("cleanBtn");
+    const chaosBtn = document.getElementById("chaosBtn");
+
+    function setDeskMode(isChaos) {
+      if (isChaos) {
+        document.body.classList.add("chaos-active");
+        chaosBtn.classList.add("active");
+        cleanBtn.classList.remove("active");
+        const isMobile = window.innerWidth < 768;
+        const scale = isMobile ? 0.44 : 1;
+
+        chaosItems.forEach((item) => {
+          const x = parseFloat(item.dataset.x) * scale;
+          const y = parseFloat(item.dataset.y) * (isMobile ? 0.85 : 1);
+          const rot = item.dataset.rot;
+          item.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(1)`;
+        });
+        triggerDoubleTake("Whoa! Drag those sticky notes around! 🧩");
+      } else {
+        document.body.classList.remove("chaos-active");
+        cleanBtn.classList.add("active");
+        chaosBtn.classList.remove("active");
+        chaosItems.forEach((item) => {
+          item.style.transform = "translate(0px, 0px) rotate(0deg) scale(0.4)";
+        });
+      }
+    }
+
+    // Make every Chaos Mode item draggable by mouse or finger
+    chaosItems.forEach((item) => {
+      let isDragging = false;
+      let startX, startY, initialX = 0, initialY = 0;
+
+      const onStart = (e) => {
+        isDragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        const style = window.getComputedStyle(item);
+        const matrix = new DOMMatrixReadOnly(style.transform);
+        initialX = matrix.m41;
+        initialY = matrix.m42;
+        startX = pt.clientX - initialX;
+        startY = pt.clientY - initialY;
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const currentX = pt.clientX - startX;
+        const currentY = pt.clientY - startY;
+        const rot = item.dataset.rot || 0;
+        item.style.transition = "none";
+        item.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rot}deg) scale(1.04)`;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        item.style.transition = "opacity 0.4s ease, transform 0.3s ease";
+      };
+
+      item.addEventListener("mousedown", onStart);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onEnd);
+
+      item.addEventListener("touchstart", onStart, { passive: true });
+      window.addEventListener("touchmove", onMove, { passive: true });
+      window.addEventListener("touchend", onEnd);
+    });
+  </script>
+</body>
+</html
